@@ -1,0 +1,27 @@
+{
+  "name": "bt-trienkhai-web",
+  "version": "1.0.0",
+  "description": "Backend API cung cấp thông tin trung tâm đào tạo tin học và danh sách khóa học (Node.js + Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "rest-api",
+    "render",
+    "courses"
+  ],
+  "author": "Tran Quang Toan (23110158)",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

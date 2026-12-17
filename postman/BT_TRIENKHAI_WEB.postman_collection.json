@@ -1,0 +1,426 @@
+{
+  "info": {
+    "_postman_id": "b8f4e21a-7c3d-4e92-a105-9d8c7f6e5a41",
+    "name": "BT_TRIENKHAI_WEB - Backend API Trung tâm Tin học",
+    "description": "Bộ Postman Collection + Test Scripts tự động kiểm thử đầy đủ 5 chức năng trong bài tập BTTRIENKHAIWEB.pdf:\n1. GET /health\n2. GET /api/center\n3. GET /api/courses (toàn bộ & lọc khóa học đang mở ?status=true)\n4. GET /api/courses/:id (tồn tại & không tồn tại)\n5. GET /api/courses/search?name=React (không phân biệt chữ hoa/thường)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Chức năng 1 - Kiểm tra trạng thái Server",
+      "item": [
+        {
+          "name": "1. [GET] Kiểm tra trạng thái Server (/health)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Server trả về trạng thái OK và thông báo hoạt động', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.status).to.eql('OK');",
+                  "    pm.expect(json.message).to.be.a('string').and.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chức năng 2 - Lấy thông tin trung tâm",
+      "item": [
+        {
+          "name": "2. [GET] Lấy thông tin trung tâm (/api/center)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Trả về đầy đủ tên, địa chỉ, SĐT và email trung tâm', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.data).to.have.all.keys('name', 'address', 'phone', 'email');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/center",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "center"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chức năng 3 - Hiển thị danh sách khóa học",
+      "item": [
+        {
+          "name": "3.1. [GET] Toàn bộ danh sách khóa học (/api/courses)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Danh sách khóa học có đầy đủ 6 thuộc tính theo yêu cầu', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+                  "    json.data.forEach(function (course) {",
+                  "        pm.expect(course).to.have.all.keys('id', 'courseName', 'duration', 'tuition', 'description', 'status');",
+                  "        pm.expect(course.id).to.be.a('number');",
+                  "        pm.expect(course.courseName).to.be.a('string');",
+                  "        pm.expect(course.duration).to.be.a('number');",
+                  "        pm.expect(course.tuition).to.be.a('number');",
+                  "        pm.expect(course.description).to.be.a('string');",
+                  "        pm.expect(course.status).to.be.a('boolean');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"]
+            }
+          }
+        },
+        {
+          "name": "3.2. [GET] Lọc các khóa học đang mở (/api/courses?status=true)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Tất cả khóa học trả về đều đang mở (status = true)', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+                  "    json.data.forEach(function (course) {",
+                  "        pm.expect(course.status).to.eql(true);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses?status=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.3. [GET] Lọc các khóa học đã đóng (/api/courses?status=false)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Tất cả khóa học trả về đều có status = false', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+                  "    json.data.forEach(function (course) {",
+                  "        pm.expect(course.status).to.eql(false);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses?status=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "false"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chức năng 4 - Xem chi tiết khóa học",
+      "item": [
+        {
+          "name": "4.1. [GET] Chi tiết khóa học tồn tại (/api/courses/1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Trả về đúng khóa học có id = 1', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.data.id).to.eql(1);",
+                  "    pm.expect(json.data.courseName).to.include('React');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "1"]
+            }
+          }
+        },
+        {
+          "name": "4.2. [GET] Chi tiết khóa học không tồn tại (/api/courses/999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Trả về thông báo không tìm thấy khóa học', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.message).to.include('Không tìm thấy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "999"]
+            }
+          }
+        },
+        {
+          "name": "4.3. [GET] Mã khóa học không hợp lệ (/api/courses/abc)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 400 Bad Request', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Trả về thông báo mã khóa học không hợp lệ', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.message).to.include('không hợp lệ');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/abc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "abc"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chức năng 5 - Tìm kiếm khóa học",
+      "item": [
+        {
+          "name": "5.1. [GET] Tìm kiếm khóa học theo tên (/api/courses/search?name=React)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Trả về danh sách khóa học chứa từ khóa React', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+                  "    json.data.forEach(function (course) {",
+                  "        pm.expect(course.courseName.toLowerCase()).to.include('react');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/search?name=React",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "React"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.2. [GET] Tìm kiếm không phân biệt chữ hoa/thường (/api/courses/search?name=react)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Tìm kiếm bằng chữ thường vẫn trả về các khóa học React', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.total).to.be.above(0);",
+                  "    json.data.forEach(function (course) {",
+                  "        pm.expect(course.courseName.toLowerCase()).to.include('react');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/search?name=react",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "react"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5.3. [GET] Tìm kiếm khóa học không tồn tại (/api/courses/search?name=Blockchain)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Trả về thông báo không tìm thấy khóa học phù hợp', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.total).to.eql(0);",
+                  "    pm.expect(json.message).to.include('Không tìm thấy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/search?name=Blockchain",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Blockchain"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
