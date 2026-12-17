@@ -46,4 +46,4 @@ Server chạy mặc định tại: `http://localhost:3000` (hoặc theo biến m
 ## 5. Đường dẫn triển khai
 
 - **GitHub Repository:** https://github.com/toane54111/BT_TRIENKHAI_WEB
-- **Render Backend URL:** *(sẽ cập nhật sau khi triển khai Render)*
+- **Render Backend URL:** https://bt-trienkhai-web.onrender.com
